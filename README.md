@@ -67,12 +67,3 @@ scripts/                 build-pdfjs, build-dictionary, extract-scenes (dev)
 - **Look & motion**: Oat & Terracotta + Fraunces / Source Serif 4 / Nunito Sans; animated Home scene (8 to pick from); sleeping cat; chapter/book rewards; bookmark bounce.
 - **v2 extras**: reader themes (Oat, Sage, Chai, Lamplight), reading fonts (Source Serif, Literata, Lora, Atkinson), reading stats with streaks and a daily goal.
 
-## Status (overnight build, 13 Dec 2026)
-
-Checked here: typecheck, lint, 21 unit tests and `expo export --platform android` (JS bundle) all pass. The pdf.js extraction + reflow pipeline was run end to end in headless Chrome on generated test PDFs (a 130-page novel in about 3 s, and a two-column paper correctly detected as a paper).
-
-**Not tested yet (no Android device or SDK here):** the native build, anything on a real phone, real book PDFs, "Open with Reader" from other apps (`content://` URIs), the dictionary database loading from assets, and read aloud voices. Expect a round of fixes on first run.
-
-Known limits: highlights stay within one paragraph; selection is word by word (long-press, then tap to extend); scanned PDFs (no text layer) open as original pages only (no OCR); bold isn't detected from pdf.js font names yet; the v2 themes recolour the reader only, not the rest of the app; React Compiler is off (`app.json`) because the reader uses refs heavily.
-
-`android/` and `ios/` are generated (Continuous Native Generation). Do not edit them by hand; configure through `app.json` and config plugins.
